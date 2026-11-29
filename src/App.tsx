@@ -2,14 +2,14 @@ import { useCharacters } from "./hooks/useCharacters";
 import { CharacterCard } from "./components/CharacterCard";
 
 function App() {
-  const { characters } = useCharacters();
-
-  // 3. En el JSX: recorro la lista y pinto el nombre de cada personaje en un <li>
+  const { characters, loading, error } = useCharacters();
 
   return (
     <>
       <h1>Squad Z</h1>
       <p>Lista de personajes</p>
+      {loading && <p>Cargando...</p>}
+      {error && <p>{error}</p>}
       <ul>
         {characters.map((character) => (
           <CharacterCard

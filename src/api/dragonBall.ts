@@ -20,7 +20,7 @@ export const getCharacters = async (
   // 4. Si la respuesta no está ok, lanzo un error
 
   if (!response.ok) {
-    throw new Error("La llamada a la API fallo. Revisa");
+    throw new Error(`La llamada a la API fallo. Revisa ${response.status}`);
   }
 
   // 5. Convierto la respuesta a JSON y la devuelvo
