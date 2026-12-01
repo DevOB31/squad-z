@@ -1,0 +1,62 @@
+
+
+/* La rejilla: 1, 2 o 3 columnas (todas dividen a 6 → filas llenas) */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 0;
+  margin: 24px 0 0;
+}
+
+@media (min-width: 560px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 900px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Barra de paginación */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  color: #cbd5e1;
+}
+
+.pagination button {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 999px;     /* forma de píldora */
+  font-weight: 700;
+  font-size: 15px;
+  color: #1a1446;
+  background: linear-gradient(90deg, #f97316, #facc15);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(249, 115, 22, 0.4);
+}
+
+.pagination button:disabled {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.35);
+  cursor: not-allowed;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #f97316, #facc15);
+  -webkit-background-clip: text;
+background-clip: text;
+  color: transparent;
+}
